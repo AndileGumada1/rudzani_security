@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a22">
+    <title>Staff portal | Rudzani Security Force and Academic</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api-config.js" defer></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="portal-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="portal-header">
+      <div class="portal-header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">RS</span>
+          <span class="brand-name">Rudzani Security <small>Staff portal</small></span>
+        </a>
+        <a class="portal-back" href="index.html">Back to website <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main class="portal-main" id="main">
+      <div class="portal-container">
+        <div class="portal-heading">
+          <p class="section-kicker">STAFF ACCESS</p>
+          <h1>Student<br><span>management.</span></h1>
+          <p>Sign in to view registered students and upload their approved course certificates.</p>
+        </div>
+
+        <p class="portal-status" id="admin-status" role="status" aria-live="polite" hidden></p>
+
+        <section class="portal-card" id="admin-login-panel" aria-label="Staff sign in">
+          <form class="portal-form admin-login-form" id="admin-login-form">
+            <p class="section-kicker">ADMINISTRATOR</p>
+            <h2>Sign in</h2>
+            <label>
+              Email address
+              <input name="email" type="email" autocomplete="username" maxlength="254" required>
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="button button-dark" type="submit">Sign in</button>
+          </form>
+        </section>
+
+        <section class="portal-card admin-dashboard" id="admin-dashboard" aria-label="Student management" hidden>
+          <div class="admin-dashboard-header">
+            <div>
+              <p class="section-kicker">REGISTERED STUDENTS</p>
+              <h2>Student list</h2>
+              <p id="student-count" class="portal-help"></p>
+            </div>
+            <div class="admin-actions">
+              <button class="button button-dark" id="refresh-students" type="button">Refresh list</button>
+              <button class="portal-text-button" id="admin-sign-out" type="button">Sign out</button>
+            </div>
+          </div>
+          <div class="admin-student-list" id="admin-student-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="portal-footer">
+      <div class="portal-container">
+        <span>Rudzani Security Force and Academic (Pty) Ltd</span>
+        <a href="profile.html">Student portal</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a22">
+    <title>Student portal | Rudzani Security Force and Academic</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api-config.js" defer></script>
+    <script src="profile.js" defer></script>
+  </head>
+  <body class="portal-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="portal-header">
+      <div class="portal-header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">RS</span>
+          <span class="brand-name">Rudzani Security <small>Student portal</small></span>
+        </a>
+        <a class="portal-back" href="index.html">Back to website <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main class="portal-main" id="main">
+      <div class="portal-container">
+        <div class="portal-heading">
+          <p class="section-kicker">STUDENT ACCESS</p>
+          <h1>Your training.<br><span>Your progress.</span></h1>
+          <p>Sign in to manage your student details and download certificates issued to your account.</p>
+        </div>
+
+        <p class="portal-status" id="portal-status" role="status" aria-live="polite" hidden></p>
+
+        <section class="portal-card" id="auth-panel" aria-label="Student account">
+          <div class="portal-auth-grid">
+            <form class="portal-form" id="login-form">
+              <p class="section-kicker">WELCOME BACK</p>
+              <h2>Sign in</h2>
+              <label>
+                Email address
+                <input name="email" type="email" autocomplete="username" maxlength="254" required>
+              </label>
+              <label>
+                Password
+                <input name="password" type="password" autocomplete="current-password" required>
+              </label>
+              <button class="button button-dark" type="submit">Sign in</button>
+            </form>
+
+            <form class="portal-form" id="register-form">
+              <p class="section-kicker">NEW STUDENT</p>
+              <h2>Create account</h2>
+              <label>
+                Full name
+                <input name="fullName" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+              </label>
+              <label>
+                Email address
+                <input name="email" type="email" autocomplete="email" maxlength="254" required>
+              </label>
+              <label>
+                Password <span class="field-hint">12-72 characters</span>
+                <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+              </label>
+              <label>
+                Phone
+                <input name="phone" type="tel" autocomplete="tel" maxlength="32" required>
+              </label>
+              <label>
+                Course
+                <select name="course" required>
+                  <option value="" selected disabled>Select a course</option>
+                  <option>Grade EDC</option>
+                  <option>Grade B</option>
+                  <option>Grade A</option>
+                  <option>Special events</option>
+                  <option>Cash in transit</option>
+                  <option>PSIRA instructor</option>
+                  <option>Reaction response</option>
+                </select>
+              </label>
+              <button class="button button-gold" type="submit">Create account</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="portal-card portal-profile" id="profile-panel" aria-label="Student profile" hidden>
+          <div class="portal-profile-heading">
+            <div>
+              <p class="section-kicker">YOUR PROFILE</p>
+              <h2 id="profile-name">Student</h2>
+              <p id="profile-email"></p>
+            </div>
+            <button class="portal-text-button" id="sign-out" type="button">Sign out</button>
+          </div>
+
+          <div class="portal-profile-grid">
+            <form class="portal-form" id="profile-form">
+              <h3>Profile details</h3>
+              <label>
+                Full name
+                <input name="fullName" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+              </label>
+              <label>
+                Phone
+                <input name="phone" type="tel" autocomplete="tel" maxlength="32" required>
+              </label>
+              <label>
+                Course
+                <select name="course" required>
+                  <option value="" selected disabled>Select a course</option>
+                  <option>Grade EDC</option>
+                  <option>Grade B</option>
+                  <option>Grade A</option>
+                  <option>Special events</option>
+                  <option>Cash in transit</option>
+                  <option>PSIRA instructor</option>
+                  <option>Reaction response</option>
+                </select>
+              </label>
+              <button class="button button-dark" type="submit">Save changes</button>
+            </form>
+
+            <section class="portal-certificates" aria-labelledby="certificates-heading">
+              <p class="section-kicker">YOUR RECORDS</p>
+              <h3 id="certificates-heading">Certificates</h3>
+              <p class="portal-help">Certificates uploaded by the training team will appear here.</p>
+              <ul class="certificate-list" id="certificate-list"></ul>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="portal-footer">
+      <div class="portal-container">
+        <span>Rudzani Security Force and Academic (Pty) Ltd</span>
+        <a href="admin.html">Staff sign in</a>
+      </div>
+    </footer>
+  </body>
+</html>

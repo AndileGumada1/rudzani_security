@@ -1,0 +1,62 @@
+# Rudzani Security Website
+
+The static website is in `frontend/`. The student registration, login, and profile API is in `backend/`; it uses Express and SQLite, and stores passwords as bcrypt hashes.
+
+## Run locally
+
+Requires Node.js 20 or newer. From the project root:
+
+```sh
+cd backend
+npm install
+cp .env.example .env
+```
+
+Set `JWT_SECRET` in `.env` to a unique random value of at least 32 characters. To enable the configured admin account, set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of at least 32 characters. Then run:
+
+```sh
+npm start
+```
+
+The API and frontend are served together at `http://localhost:3000` by default; the student portal is at `/profile.html` and the staff portal is at `/admin.html`. With VS Code Live Server on port `5500`, the pages are configured to call the API on port `3000`; `CORS_ORIGINS` must include the exact browser origin (`localhost:3000` for the integrated app or port `5500` for Live Server). The SQLite database is created at `backend/.data/students.sqlite`, and private certificate PDFs are stored in `backend/.data/certificates`; set `DATABASE_PATH` or `CERTIFICATES_PATH` to change them. Keep `.env`, the database, and certificate files private, and use persistent storage for them when deploying.
+
+## Endpoints
+
+API errors return a JSON response with an `error` message. Invalid input, expired sessions, missing API routes, oversized uploads, and server failures use appropriate HTTP status codes.
+
+- `GET /api/health` — health check
+- `POST /api/auth/register` — create an account; requires `fullName`, `email`, `phone`, `course`, and a password of 12-72 characters (maximum 72 UTF-8 bytes)
+- `POST /api/auth/login` — authenticate with `email` and `password`
+- `POST /api/admin/auth/login` — authenticate the admin configured in `.env`
+- `GET /api/admin/students` — list student profiles; requires an admin bearer token
+- `GET /api/students/me` — get the authenticated student's profile
+- `PATCH /api/students/me` — update `fullName`, `phone`, and/or `course`
+- `GET /api/students/me/certificates` — list the authenticated student's certificates
+- `GET /api/students/me/certificates/:certificateId/download` — download one of their certificates
+- `POST /api/admin/students/:studentId/certificates` — admin-only PDF upload for a student; send `Authorization: Bearer <admin-token>` and multipart field `certificate`
+
+Registration and login return a short-lived bearer token. Send it on profile requests as `Authorization: Bearer <token>`. A phone or course can be cleared by sending an empty string.
+
+Example registration:
+
+```sh
+curl -X POST http://localhost:3000/api/auth/register \
+  -H 'Content-Type: application/json' \
+  -d '{"fullName":"Example Student","email":"student@example.com","password":"a-long-unique-password","phone":"065 123 4567","course":"Grade EDC"}'
+```
+
+Student and admin login return short-lived bearer tokens. Keep tokens out of URLs and never expose the JWT secret or admin password to browser code. For production, serve the website and API over HTTPS and configure the hosting platform with a strong `JWT_SECRET` and persistent SQLite storage.
+
+The admin account is configured through `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the ignored `backend/.env` file. Uploads are limited to valid PDF files up to 10 MB. The student download endpoint checks ownership and does not expose certificate files as public static assets.
+
+Example admin upload:
+
+```sh
+curl -X POST http://localhost:3000/api/admin/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"admin@example.com","password":"YOUR_ADMIN_PASSWORD"}'
+
+curl -X POST http://localhost:3000/api/admin/students/STUDENT_ID/certificates \
+  -H 'Authorization: Bearer ADMIN_TOKEN' \
+  -F 'certificate=@/path/to/certificate.pdf'
+```
