@@ -28,7 +28,7 @@ The public site's Home, Introduction, Services, Training, PSIRA Verification, Pr
 
 The root `render.yaml` defines the `rudzani-security-api` web service. Connect this GitHub repository to Render as a Blueprint and apply the blueprint. It runs the Node API from `backend/`, generates `JWT_SECRET`, and configures the production Vercel origin in `CORS_ORIGINS`. The frontend's `api-config.js` points the production site to `https://rudzani-security-api.onrender.com`.
 
-In the Render service environment, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` to enable staff sign-in. Use a unique admin password; do not copy credentials into source code or commit `.env`.
+After deploying, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the Render service environment to enable staff sign-in. Use new unique production credentials; do not copy local credentials into Render, source code, or Git.
 
 This deployment uses Render's free service with local SQLite and certificate-file storage. Free-service local storage is ephemeral: student accounts and uploaded certificates can be erased when the service restarts, redeploys, or sleeps. Do not use this setup for real student records or certificates. Use persistent database and file storage before production.
 
