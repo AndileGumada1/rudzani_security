@@ -24,6 +24,14 @@ The API and frontend are served together at `http://localhost:3000` by default; 
 
 The public site's Home, Introduction, Services, Training, PSIRA Verification, Profile, and Contact tabs switch views without changing the page URL. The Profile tab contains company details and links to the separate student portal at `/profile.html`. Links within the public site that target one of these views switch tabs as well.
 
+## Render backend deployment
+
+The root `render.yaml` defines the `rudzani-security-api` web service. Connect this GitHub repository to Render as a Blueprint and apply the blueprint. It runs the Node API from `backend/`, generates `JWT_SECRET`, and configures the production Vercel origin in `CORS_ORIGINS`. The frontend's `api-config.js` points the production site to `https://rudzani-security-api.onrender.com`.
+
+In the Render service environment, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` to enable staff sign-in. Use a unique admin password; do not copy credentials into source code or commit `.env`.
+
+This deployment uses Render's free service with local SQLite and certificate-file storage. Free-service local storage is ephemeral: student accounts and uploaded certificates can be erased when the service restarts, redeploys, or sleeps. Do not use this setup for real student records or certificates. Use persistent database and file storage before production.
+
 ## Endpoints
 
 API errors return a JSON response with an `error` message. Invalid input, expired sessions, missing API routes, oversized uploads, and server failures use appropriate HTTP status codes.
