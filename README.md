@@ -20,6 +20,10 @@ npm start
 
 The API and frontend are served together at `http://localhost:3000` by default; the student portal is at `/profile.html` and the staff portal is at `/admin.html`. With VS Code Live Server on port `5500`, the pages are configured to call the API on port `3000`; `CORS_ORIGINS` must include the exact browser origin (`localhost:3000` for the integrated app or port `5500` for Live Server). The SQLite database is created at `backend/.data/students.sqlite`, and private certificate PDFs are stored in `backend/.data/certificates`; set `DATABASE_PATH` or `CERTIFICATES_PATH` to change them. Keep `.env`, the database, and certificate files private, and use persistent storage for them when deploying.
 
+## Public website navigation
+
+The public site's Home, Introduction, Services, Training, PSIRA Verification, Profile, and Contact tabs switch views without changing the page URL. The Profile tab contains company details and links to the separate student portal at `/profile.html`. Links within the public site that target one of these views switch tabs as well.
+
 ## Endpoints
 
 API errors return a JSON response with an `error` message. Invalid input, expired sessions, missing API routes, oversized uploads, and server failures use appropriate HTTP status codes.

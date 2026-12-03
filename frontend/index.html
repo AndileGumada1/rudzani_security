@@ -7,12 +7,12 @@
       name="description"
       content="Rudzani Security Force and Academic provides security services and security training. Contact the team for service and course enquiries."
     >
-    <meta name="theme-color" content="#101a22">
+    <meta name="theme-color" content="#0752b6">
     <title>Rudzani Security Force and Academic</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body class="marketing-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -31,40 +31,36 @@
           <span></span><span></span><span></span>
         </button>
 
-        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-          <a href="#home">Home</a>
-          <a href="#introduction">Introduction</a>
-          <a href="#services">Services</a>
-          <a href="#training">Training</a>
-          <a href="#verification">PSIRA verification</a>
-          <a href="profile.html">Student portal</a>
-          <a class="nav-contact" href="#contact">Contact us <span aria-hidden="true">↗</span></a>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" role="tablist">
+          <a id="tab-home" href="#home" role="tab" aria-controls="panel-home" aria-selected="true">Home</a>
+          <a id="tab-introduction" href="#introduction" role="tab" aria-controls="panel-introduction" aria-selected="false" tabindex="-1">Introduction</a>
+          <a id="tab-services" href="#services" role="tab" aria-controls="panel-services" aria-selected="false" tabindex="-1">Services</a>
+          <a id="tab-training" href="#training" role="tab" aria-controls="panel-training" aria-selected="false" tabindex="-1">Training</a>
+          <a id="tab-verification" href="#verification" role="tab" aria-controls="panel-verification" aria-selected="false" tabindex="-1">PSIRA verification</a>
+          <a id="tab-profile" href="#profile" role="tab" aria-controls="panel-profile" aria-selected="false" tabindex="-1">Profile</a>
+          <a id="tab-contact" class="nav-contact" href="#contact" role="tab" aria-controls="panel-contact" aria-selected="false" tabindex="-1">Contact us <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
 
     <main id="main">
+      <div class="page-view" id="panel-home" data-page-panel="home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
       <section class="hero" id="home">
-        <div class="hero-glow" aria-hidden="true"></div>
         <div class="container hero-layout">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span> Security services &amp; academic training</p>
             <p class="hero-company">Rudzani Security Force and Academic</p>
-            <h1>Protection built on <span>preparation.</span></h1>
+            <h1>The Art Beam of Safety</h1>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Security services &amp; academic training</p>
             <p class="hero-description">
-              Professional security support and practical training for people, businesses and events.
+              Professional security services and academic training for people, businesses and events.
               Connect with our team to discuss the right service or course for you.
             </p>
             <div class="hero-actions">
-              <a class="button button-gold" href="#contact">Talk to our team <span aria-hidden="true">→</span></a>
-              <a class="button button-outline" href="https://wa.me/27655468815" target="_blank" rel="noopener noreferrer">
+              <a class="button button-gold" href="#contact">Contact us <span aria-hidden="true">→</span></a>
+              <a class="button button-outline" href="https://wa.me/27158802161" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.5-4.9a8.4 8.4 0 1 1 16-3.9Z"/><path d="M8.2 8.1c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4 0 .6l-.5.6c-.2.2-.2.4 0 .6.6 1 1.4 1.7 2.4 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.2.7-2 .6-1.2-.2-2.6-.8-4-2-1.2-1.1-2-2.5-2.3-3.5-.3-1 .1-1.9.5-2.4Z"/></svg>
                 WhatsApp
               </a>
-            </div>
-            <div class="hero-proof">
-              <span class="proof-icon" aria-hidden="true">✓</span>
-              <span>PSIRA-registered company and training provider</span>
             </div>
           </div>
 
@@ -85,20 +81,24 @@
             <span class="art-coordinate">RSA · 2020</span>
           </div>
         </div>
-        <div class="container hero-bottom">
-          <span>People first</span><i></i><span>Professional service</span><i></i><span>Practical training</span>
-        </div>
       </section>
 
       <section class="credentials" aria-label="Company registration information">
         <div class="container credentials-inner">
-          <div class="credentials-heading"><span class="section-kicker">REGISTERED &amp; READY</span><h2>Company credentials</h2></div>
+          <div class="credentials-heading">
+            <div><span class="section-kicker">COMPANY INFORMATION</span><h2>Registration details</h2></div>
+            <a href="#contact">Speak to our team <span aria-hidden="true">↗</span></a>
+          </div>
           <div class="credential"><span>CIPC registration</span><strong>2020/707005/07</strong></div>
-          <div class="credential"><span>PSIRA company</span><strong>4456981</strong></div>
-          <div class="credential"><span>PSIRA training</span><strong>4334474</strong></div>
+          <div class="credential"><span>PSIRA company registration</span><strong>4456981</strong></div>
+          <div class="credential"><span>PSIRA training registration</span><strong>4334474</strong></div>
+          <div class="credential"><span>PAYE registration</span><strong>7390821975</strong></div>
+          <div class="credential"><span>VAT registration</span><strong>4110308873</strong></div>
         </div>
       </section>
+      </div>
 
+      <div class="page-view" id="panel-introduction" data-page-panel="introduction" role="tabpanel" aria-labelledby="tab-introduction" tabindex="0">
       <section class="section introduction" id="introduction">
         <div class="container">
           <div class="section-heading">
@@ -133,7 +133,9 @@
           </div>
         </div>
       </section>
+      </div>
 
+      <div class="page-view" id="panel-services" data-page-panel="services" role="tabpanel" aria-labelledby="tab-services" tabindex="0">
       <section class="section services-section" id="services">
         <div class="container">
           <div class="section-heading">
@@ -170,7 +172,9 @@
           <p class="registration-note"><span aria-hidden="true">◆</span> PSIRA company registration: <strong>4456981</strong></p>
         </div>
       </section>
+      </div>
 
+      <div class="page-view" id="panel-training" data-page-panel="training" role="tabpanel" aria-labelledby="tab-training" tabindex="0">
       <section class="section training-section" id="training">
         <div class="container">
           <div class="training-banner">
@@ -200,7 +204,9 @@
           <div class="training-inclusions"><span>PSIRA profile registration support</span><span>PSIRA booking support</span><span>Laminated training certificate</span></div>
         </div>
       </section>
+      </div>
 
+      <div class="page-view" id="panel-verification" data-page-panel="verification" role="tabpanel" aria-labelledby="tab-verification" tabindex="0">
       <section class="section verification-section" id="verification">
         <div class="container verification-layout">
           <div class="verification-copy">
@@ -216,25 +222,52 @@
           </div>
         </div>
       </section>
+      </div>
 
+      <div class="page-view" id="panel-profile" data-page-panel="profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0">
+      <section class="section profile-section" id="profile">
+        <div class="container">
+          <div class="section-heading">
+            <div><p class="section-kicker">COMPANY PROFILE</p><h2>Rudzani Security Force<br><span>and Academic (Pty) Ltd</span></h2></div>
+            <p class="section-intro">We provide security services and academic training, combining operational protection with skills development for people and organisations.</p>
+          </div>
+          <div class="profile-facts" aria-label="Company registration details">
+            <article><span>CIPC registration</span><strong>2020/707005/07</strong></article>
+            <article><span>PSIRA company registration</span><strong>4456981</strong></article>
+            <article><span>PSIRA training registration</span><strong>4334474</strong></article>
+            <article><span>PAYE registration</span><strong>7390821975</strong></article>
+            <article><span>VAT registration</span><strong>4110308873</strong></article>
+          </div>
+          <aside class="student-portal-callout">
+            <div><p class="section-kicker">STUDENT ACCESS</p><h3>Looking for your training profile?</h3><p>Register for a student account, sign in, and access certificates assigned to you.</p></div>
+            <a class="button button-dark" href="profile.html">Open student portal <span aria-hidden="true">↗</span></a>
+          </aside>
+        </div>
+      </section>
+      </div>
+
+      <div class="page-view" id="panel-contact" data-page-panel="contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="0">
       <section class="section contact-section" id="contact">
         <div class="container">
           <div class="contact-panel">
             <div class="contact-intro">
               <p class="section-kicker">GET IN TOUCH</p>
-              <h2>Let’s talk about<br><span>what you need.</span></h2>
-              <p>Reach out for security services, course information or general enquiries. Choose the channel that works best for you.</p>
-              <a class="button button-gold" href="https://wa.me/27655468815" target="_blank" rel="noopener noreferrer">Message us on WhatsApp <span aria-hidden="true">↗</span></a>
+              <h2>Contact us</h2>
+              <p>For security services and training enquiries, contact us. Choose the channel that best suits your enquiry.</p>
+              <a class="button button-gold" href="https://wa.me/27158802161" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span></a>
             </div>
             <div class="contact-options">
               <a class="contact-option" href="mailto:info@rudzanisecurity.co.za"><span class="contact-icon" aria-hidden="true">✉</span><span><small>GENERAL ENQUIRIES</small><strong>info@rudzanisecurity.co.za</strong></span><b aria-hidden="true">↗</b></a>
               <a class="contact-option" href="mailto:training@rudzanisecurity.co.za"><span class="contact-icon" aria-hidden="true">▤</span><span><small>TRAINING ENQUIRIES</small><strong>training@rudzanisecurity.co.za</strong></span><b aria-hidden="true">↗</b></a>
               <a class="contact-option" href="tel:+27655468815"><span class="contact-icon" aria-hidden="true">⌕</span><span><small>PHONE</small><strong>065 546 8815</strong></span><b aria-hidden="true">↗</b></a>
-              <a class="contact-option" href="https://wa.me/27655468815" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">◌</span><span><small>WHATSAPP</small><strong>Chat with our team</strong></span><b aria-hidden="true">↗</b></a>
+              <a class="contact-option" href="https://wa.me/27158802161" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">◌</span><span><small>WHATSAPP</small><strong>015 880 2161</strong></span><b aria-hidden="true">↗</b></a>
+              <a class="contact-option" href="https://tiktok.com/@rudzanisecurity015" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">♪</span><span><small>TIKTOK</small><strong>Rudzani Security Force</strong></span><b aria-hidden="true">↗</b></a>
+              <a class="contact-option" href="https://www.facebook.com/rudzani.tshilande.3" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">f</span><span><small>FACEBOOK</small><strong>Rudzani Security Force</strong></span><b aria-hidden="true">↗</b></a>
             </div>
           </div>
         </div>
       </section>
+      </div>
     </main>
 
     <footer class="site-footer">
