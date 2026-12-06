@@ -733,6 +733,252 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .marketing-page .button-dark:hover { background-color: #06449a; }
 .marketing-page .site-footer { background-color: #0752b6; }
 
+.marketing-page .verification-section {
+  padding: 0 0 58px;
+  background: #f7f7f5;
+}
+
+.marketing-page .psira-banner {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  background: #0a2d65;
+  color: #fff;
+}
+
+.marketing-page .psira-banner-inner {
+  width: min(922px, calc(100% - 36px));
+}
+
+.marketing-page .psira-banner p {
+  margin: 0 0 7px;
+  color: #f2ca61;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.marketing-page .psira-banner h2 {
+  margin: 0;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.marketing-page .psira-content {
+  width: min(922px, calc(100% - 36px));
+  padding-top: 70px;
+}
+
+.marketing-page .psira-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.marketing-page .psira-card {
+  min-height: 208px;
+  padding: 28px 23px 22px;
+  border: 1px solid #e5e5e1;
+  border-top: 3px solid #f1a523;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(17, 45, 78, .03);
+}
+
+.marketing-page .psira-card-icon {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 18px;
+  color: #f49b14;
+}
+
+.marketing-page .psira-card h3 {
+  margin: 0 0 14px;
+  color: #203653;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.marketing-page .psira-card ol {
+  margin: 0;
+  padding-left: 18px;
+  color: #3f5368;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.marketing-page .psira-card li::marker {
+  font-size: 11px;
+}
+
+.marketing-page .psira-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.marketing-page .psira-button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border: 1px solid #f49b14;
+  background: #fff;
+  color: #1e3a61;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.marketing-page .psira-button-gold {
+  border-color: #dca431;
+  background: #dca431;
+  color: #17243a;
+  border-radius: 2px;
+}
+
+.marketing-page .verification-section + .site-footer .footer-main {
+  min-height: 125px;
+}
+
+.marketing-page .course-list {
+  border-top: 0;
+  background: #fff;
+}
+
+.marketing-page .course-row {
+  min-height: 68px;
+  grid-template-columns: 42px 1fr auto;
+  border-bottom: 1px solid #e3e7eb;
+  padding-inline: 20px 16px;
+  background: #fff;
+}
+
+.marketing-page .course-code {
+  color: #8390a0;
+  font-family: var(--sans);
+  font-size: 9px;
+}
+
+.marketing-page .course-row h4,
+.marketing-page .course-row p {
+  font-family: var(--sans);
+}
+
+.marketing-page .course-row h4 {
+  margin-bottom: 4px;
+  color: #26384d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.marketing-page .course-row p {
+  color: #718197;
+  font-size: 8px;
+}
+
+.marketing-page .course-duration {
+  background: transparent;
+  color: #26384d;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.marketing-page .training-inclusions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 26px;
+}
+
+.marketing-page .training-inclusions span {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 12px 18px;
+  border: 0;
+  border-left: 3px solid #edae1c;
+  background: #fff;
+  color: #26384d;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.marketing-page .training-inclusions strong {
+  display: inline;
+  color: #26384d;
+  font-weight: 800;
+}
+
+.marketing-page .training-note {
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 17px 18px;
+  border: 1px solid #f0aa39;
+  background: #fff;
+  color: #26384d;
+}
+
+.marketing-page .training-note .note-icon {
+  width: 17px;
+  height: 17px;
+  border: 0;
+  border-radius: 0;
+  color: #f0982c;
+  font: inherit;
+}
+
+.marketing-page .training-note h4 {
+  margin: 0 0 9px;
+  color: #26384d;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.marketing-page .training-note p {
+  max-width: none;
+  margin: 0 0 9px;
+  color: #3d4d5f;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.marketing-page .training-note p:last-child {
+  margin-bottom: 0;
+}
+
+.marketing-page .training-enquiry-button {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 0 16px;
+  background: #17243a;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
 .profile-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -802,6 +1048,30 @@ h1, h2, h3, h4, p { margin-top: 0; }
   .marketing-page .hero-copy .eyebrow { font-size: 13px; }
   .marketing-page .credentials-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .marketing-page .credentials-heading { grid-column: 1 / -1; }
+  .marketing-page .psira-banner { height: 128px; }
+  .marketing-page .psira-banner-inner,
+  .marketing-page .psira-content { width: calc(100% - 38px); }
+  .marketing-page .psira-content { padding-top: 38px; }
+  .marketing-page .psira-cards { grid-template-columns: 1fr; }
+  .marketing-page .psira-card { min-height: 190px; }
+  .marketing-page .psira-actions { margin-top: 28px; }
+  .marketing-page .training-inclusions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .marketing-page .training-inclusions span {
+    min-height: 58px;
+  }
+  .marketing-page .course-row {
+    grid-template-columns: 28px 1fr;
+    min-height: 82px;
+    padding-inline: 12px;
+  }
+  .marketing-page .course-duration {
+    grid-column: 2;
+    justify-self: start;
+    padding: 0;
+  }
   .profile-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .student-portal-callout { align-items: flex-start; flex-direction: column; padding: 24px; }
 }
