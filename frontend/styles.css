@@ -858,17 +858,18 @@ h1, h2, h3, h4, p { margin-top: 0; }
 }
 
 .marketing-page .course-row {
-  min-height: 68px;
+  min-height: 76px;
   grid-template-columns: 42px 1fr auto;
   border-bottom: 1px solid #e3e7eb;
-  padding-inline: 20px 16px;
+  padding-inline: 20px 18px;
   background: #fff;
 }
 
 .marketing-page .course-code {
-  color: #8390a0;
+  color: #6f7d8e;
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .marketing-page .course-row h4,
@@ -879,19 +880,20 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .marketing-page .course-row h4 {
   margin-bottom: 4px;
   color: #26384d;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .marketing-page .course-row p {
-  color: #718197;
-  font-size: 8px;
+  color: #52657a;
+  font-size: 11px;
+  line-height: 1.45;
 }
 
 .marketing-page .course-duration {
   background: transparent;
   color: #26384d;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
 }
 
@@ -903,7 +905,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 }
 
 .marketing-page .training-inclusions span {
-  min-height: 68px;
+  min-height: 74px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -915,7 +917,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
   border-left: 3px solid #edae1c;
   background: #fff;
   color: #26384d;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   line-height: 1.25;
   text-align: center;
@@ -949,7 +951,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .marketing-page .training-note h4 {
   margin: 0 0 9px;
   color: #26384d;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
 }
 
@@ -957,8 +959,8 @@ h1, h2, h3, h4, p { margin-top: 0; }
   max-width: none;
   margin: 0 0 9px;
   color: #3d4d5f;
-  font-size: 9px;
-  line-height: 1.55;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .marketing-page .training-note p:last-child {
@@ -966,7 +968,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 }
 
 .marketing-page .training-enquiry-button {
-  min-height: 36px;
+  min-height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -974,7 +976,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
   padding: 0 16px;
   background: #17243a;
   color: #fff;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   text-decoration: none;
 }
