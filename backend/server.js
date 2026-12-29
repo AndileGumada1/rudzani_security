@@ -9,9 +9,10 @@ const rateLimit = require("express-rate-limit");
 const helmet = require("helmet");
 const jwt = require("jsonwebtoken");
 const multer = require("multer");
-const { randomBytes, randomUUID, timingSafeEqual } = require("node:crypto");
+const { createHash, randomBytes, randomUUID, timingSafeEqual } = require("node:crypto");
 const { mkdirSync } = require("node:fs");
 const { unlink, writeFile } = require("node:fs/promises");
+const nodemailer = require("nodemailer");
 
 const port = Number(process.env.PORT || 3000);
 const jwtSecret = process.env.JWT_SECRET;
@@ -21,11 +22,43 @@ const hasAdminCredentials = Boolean(adminEmail || adminPassword);
 const corsOrigins = new Set((process.env.CORS_ORIGINS || "").split(",").map((origin) => origin.trim()).filter(Boolean));
 const databasePath = path.resolve(__dirname, process.env.DATABASE_PATH || ".data/students.sqlite");
 const certificatesPath = path.resolve(__dirname, process.env.CERTIFICATES_PATH || ".data/certificates");
+const publicBaseUrl = (process.env.PUBLIC_BASE_URL || `http://localhost:${port}`).trim().replace(/\/+$/, "");
+const smtpHost = (process.env.SMTP_HOST || "").trim();
+const smtpPort = Number(process.env.SMTP_PORT || 587);
+const smtpSecureValue = (process.env.SMTP_SECURE || "false").toLowerCase();
+const smtpSecure = smtpSecureValue === "true";
+const smtpUser = (process.env.SMTP_USER || "").trim();
+const smtpPassword = process.env.SMTP_PASSWORD || "";
+const smtpFrom = (process.env.SMTP_FROM || "").trim();
+const smtpConfigured = Boolean(smtpHost || smtpUser || smtpPassword || smtpFrom);
 // Comparing against a valid hash for unknown emails avoids making those logins immediately distinguishable by timing.
 const dummyPasswordHash = bcrypt.hashSync(randomBytes(32).toString("hex"), 12);
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("PORT must be a valid port number.");
+}
+if (process.env.NODE_ENV === "production" && !process.env.PUBLIC_BASE_URL) {
+  throw new Error("Set PUBLIC_BASE_URL to the HTTPS website origin in production.");
+}
+const publicUrl = new URL(publicBaseUrl);
+if (
+  publicUrl.pathname !== "/"
+  || publicUrl.search
+  || publicUrl.hash
+  || (publicUrl.protocol !== "https:" && !(publicUrl.protocol === "http:" && ["localhost", "127.0.0.1"].includes(publicUrl.hostname)))
+) {
+  throw new Error("PUBLIC_BASE_URL must use HTTPS, except for local development.");
+}
+if (smtpConfigured && (
+  !smtpHost
+  || !Number.isInteger(smtpPort)
+  || smtpPort < 1
+  || smtpPort > 65535
+  || !["true", "false"].includes(smtpSecureValue)
+  || !isValidEmail(smtpFrom)
+  || Boolean(smtpUser) !== Boolean(smtpPassword)
+)) {
+  throw new Error("Configure SMTP_HOST, a valid SMTP_PORT, SMTP_SECURE, SMTP_FROM, and both SMTP_USER/SMTP_PASSWORD when authentication is required.");
 }
 
 if (!jwtSecret || Buffer.byteLength(jwtSecret) < 32) {
@@ -34,6 +67,19 @@ if (!jwtSecret || Buffer.byteLength(jwtSecret) < 32) {
 if (hasAdminCredentials && (!isValidEmail(adminEmail) || Buffer.byteLength(adminPassword) < 32 || Buffer.byteLength(adminPassword) > 128)) {
   throw new Error("Set a valid ADMIN_EMAIL and an ADMIN_PASSWORD between 32 and 128 bytes.");
 }
+
+const mailTransport = smtpConfigured
+  ? nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpSecure,
+      requireTLS: !smtpSecure,
+      ...(smtpUser ? { auth: { user: smtpUser, pass: smtpPassword } } : {}),
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 20000
+    })
+  : null;
 
 mkdirSync(path.dirname(databasePath), { recursive: true });
 mkdirSync(certificatesPath, { recursive: true, mode: 0o700 });
@@ -61,10 +107,52 @@ database.exec(`
     created_at TEXT NOT NULL
   )
 `);
+database.exec(`
+  CREATE TABLE IF NOT EXISTS password_reset_tokens (
+    id TEXT PRIMARY KEY,
+    student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+    token_hash TEXT NOT NULL UNIQUE,
+    expires_at TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    used_at TEXT
+  )
+`);
+const studentColumns = database.prepare("PRAGMA table_info(students)").all();
+if (!studentColumns.some((column) => column.name === "token_version")) {
+  database.exec("ALTER TABLE students ADD COLUMN token_version INTEGER NOT NULL DEFAULT 0");
+}
 database.exec("CREATE INDEX IF NOT EXISTS certificates_student_id ON certificates(student_id)");
+database.exec("CREATE INDEX IF NOT EXISTS password_reset_student_id ON password_reset_tokens(student_id)");
 
 const findStudentByEmail = database.prepare("SELECT * FROM students WHERE email = ?");
 const findStudentById = database.prepare("SELECT * FROM students WHERE id = ?");
+const deleteStudentResetTokens = database.prepare(`
+  DELETE FROM password_reset_tokens
+  WHERE student_id = ? AND used_at IS NULL
+`);
+const deleteExpiredResetTokens = database.prepare(`
+  DELETE FROM password_reset_tokens
+  WHERE expires_at <= ? OR used_at IS NOT NULL
+`);
+const createPasswordResetToken = database.prepare(`
+  INSERT INTO password_reset_tokens (id, student_id, token_hash, expires_at, created_at)
+  VALUES (?, ?, ?, ?, ?)
+`);
+const findPasswordResetToken = database.prepare(`
+  SELECT id, student_id, expires_at
+  FROM password_reset_tokens
+  WHERE token_hash = ? AND used_at IS NULL
+`);
+const updateStudentPassword = database.prepare(`
+  UPDATE students
+  SET password_hash = ?, token_version = token_version + 1, updated_at = ?
+  WHERE id = ?
+`);
+const markStudentResetTokensUsed = database.prepare(`
+  UPDATE password_reset_tokens
+  SET used_at = ?
+  WHERE student_id = ? AND used_at IS NULL
+`);
 const createStudent = database.prepare(`
   INSERT INTO students (id, full_name, email, password_hash, phone, course, created_at, updated_at)
   VALUES (@id, @fullName, @email, @passwordHash, @phone, @course, @createdAt, @updatedAt)
@@ -142,6 +230,20 @@ const adminAuthLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: "Too many admin login attempts. Please try again later." }
 });
+const passwordResetRequestLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { error: "Too many password reset attempts. Please try again later." }
+});
+const passwordResetConfirmLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { error: "Too many password reset attempts. Please try again later." }
+});
 const adminUploadLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 20,
@@ -166,6 +268,21 @@ function isValidEmail(value) {
   return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+function consumePasswordReset(tokenHash, passwordHash, now) {
+  return database.transaction(() => {
+    const reset = findPasswordResetToken.get(tokenHash);
+    if (!reset || reset.expires_at <= now) {
+      return false;
+    }
+    const updated = updateStudentPassword.run(passwordHash, now, reset.student_id);
+    if (updated.changes !== 1) {
+      return false;
+    }
+    markStudentResetTokensUsed.run(now, reset.student_id);
+    return true;
+  })();
+}
+
 function publicProfile(student) {
   return {
     id: student.id,
@@ -178,8 +295,8 @@ function publicProfile(student) {
   };
 }
 
-function createToken(studentId) {
-  return jwt.sign({}, jwtSecret, {
+function createToken(studentId, tokenVersion = 0) {
+  return jwt.sign({ ver: tokenVersion }, jwtSecret, {
     algorithm: "HS256",
     subject: studentId,
     expiresIn: "1h"
@@ -204,6 +321,10 @@ function requireAuth(req, res, next) {
   try {
     const payload = jwt.verify(match[1], jwtSecret, { algorithms: ["HS256"] });
     if (typeof payload === "string" || typeof payload.sub !== "string") {
+      return res.status(401).json({ error: "Invalid or expired token." });
+    }
+    const student = findStudentById.get(payload.sub);
+    if (!student || (payload.ver || 0) !== student.token_version) {
       return res.status(401).json({ error: "Invalid or expired token." });
     }
     req.studentId = payload.sub;
@@ -327,9 +448,95 @@ app.post("/api/auth/login", authLimiter, async (req, res, next) => {
     }
 
     return res.json({
-      token: createToken(student.id),
+      token: createToken(student.id, student.token_version),
       student: publicProfile(student)
     });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+app.post("/api/auth/password-reset/request", passwordResetRequestLimiter, async (req, res, next) => {
+  try {
+    if (!isRecord(req.body)) {
+      return res.status(400).json({ error: "A JSON object is required." });
+    }
+    const email = normalizeEmail(req.body.email);
+    if (!isValidEmail(email)) {
+      return res.status(400).json({ error: "A valid email address is required." });
+    }
+    if (!mailTransport) {
+      return res.status(503).json({ error: "Password reset email delivery is not configured." });
+    }
+
+    const requestStartedAt = Date.now();
+    const now = new Date();
+    deleteExpiredResetTokens.run(now.toISOString());
+    const student = findStudentByEmail.get(email);
+    if (!student) {
+      await new Promise((resolve) => setTimeout(resolve, Math.max(0, 750 - (Date.now() - requestStartedAt))));
+      return res.status(202).json({
+        message: "If an account exists for this email, a password reset link will be sent."
+      });
+    }
+
+    const resetToken = randomBytes(32).toString("hex");
+    const tokenHash = createHash("sha256").update(resetToken).digest("hex");
+    const createdAt = now.toISOString();
+    const expiresAt = new Date(now.getTime() + 30 * 60 * 1000).toISOString();
+    database.transaction(() => {
+      deleteStudentResetTokens.run(student.id);
+      createPasswordResetToken.run(randomUUID(), student.id, tokenHash, expiresAt, createdAt);
+    })();
+
+    const resetUrl = `${publicBaseUrl}/reset-password.html#${resetToken}`;
+    const elapsedMs = Date.now() - requestStartedAt;
+    await new Promise((resolve) => setTimeout(resolve, Math.max(0, 750 - elapsedMs)));
+
+    res.status(202).json({
+      message: "If an account exists for this email, a password reset link will be sent."
+    });
+
+    setImmediate(async () => {
+      try {
+        await mailTransport.sendMail({
+          from: smtpFrom,
+          to: student.email,
+          subject: "Reset your student portal password",
+          text: `A password reset was requested for your student portal account.\n\nUse this one-time link within 30 minutes:\n${resetUrl}\n\nIf you did not request this, you can ignore this email.`
+        });
+      } catch (error) {
+        deleteStudentResetTokens.run(student.id);
+        console.error("Password reset email delivery failed:", error.code || error.name || "UNKNOWN");
+      }
+    });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+app.post("/api/auth/password-reset/confirm", passwordResetConfirmLimiter, async (req, res, next) => {
+  try {
+    if (
+      !isRecord(req.body)
+      || Object.keys(req.body).length !== 2
+      || typeof req.body.token !== "string"
+      || !/^[a-f0-9]{64}$/.test(req.body.token)
+    ) {
+      return res.status(400).json({ error: "A valid reset token and new password are required." });
+    }
+    const newPassword = req.body.newPassword;
+    if (!validText(newPassword, 12, 72) || Buffer.byteLength(newPassword, "utf8") > 72) {
+      return res.status(400).json({ error: "The new password must be 12-72 characters and no more than 72 UTF-8 bytes." });
+    }
+
+    const tokenHash = createHash("sha256").update(req.body.token).digest("hex");
+    const passwordHash = await bcrypt.hash(newPassword, 12);
+    const resetCompleted = consumePasswordReset(tokenHash, passwordHash, new Date().toISOString());
+    if (!resetCompleted) {
+      return res.status(400).json({ error: "This reset link is invalid or expired. Request a new one." });
+    }
+    return res.json({ message: "Your password was reset. Sign in with your new password." });
   } catch (error) {
     return next(error);
   }
