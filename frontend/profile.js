@@ -6,6 +6,7 @@ const profilePanel = document.querySelector("#profile-panel");
 const loginForm = document.querySelector("#login-form");
 const registerForm = document.querySelector("#register-form");
 const profileForm = document.querySelector("#profile-form");
+const passwordResetRequestForm = document.querySelector("#password-reset-request-form");
 const certificateList = document.querySelector("#certificate-list");
 
 function setStatus(message, kind = "info") {
@@ -107,7 +108,7 @@ function setFormBusy(form, busy) {
   submitButton.textContent = busy ? "Please wait..." : submitButton.dataset.label;
 }
 
-for (const form of [loginForm, registerForm, profileForm]) {
+for (const form of [loginForm, registerForm, profileForm, passwordResetRequestForm]) {
   form.querySelector('button[type="submit"]').dataset.label =
     form.querySelector('button[type="submit"]').textContent;
 }
@@ -238,6 +239,24 @@ registerForm.addEventListener("submit", async (event) => {
     setStatus(error.message, "error");
   } finally {
     setFormBusy(registerForm, false);
+  }
+});
+
+passwordResetRequestForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  setFormBusy(passwordResetRequestForm, true);
+  setStatus("Requesting a password reset...");
+  try {
+    const formData = new FormData(passwordResetRequestForm);
+    const result = await requestJson("/api/auth/password-reset/request", {
+      method: "POST",
+      body: JSON.stringify({ email: formData.get("email") })
+    });
+    setStatus(result.message, "success");
+  } catch (error) {
+    setStatus(error.message, "error");
+  } finally {
+    setFormBusy(passwordResetRequestForm, false);
   }
 });
 
