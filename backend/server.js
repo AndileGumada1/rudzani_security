@@ -64,8 +64,8 @@ if (smtpConfigured && (
 if (!jwtSecret || Buffer.byteLength(jwtSecret) < 32) {
   throw new Error("Set JWT_SECRET to a random value of at least 32 characters.");
 }
-if (hasAdminCredentials && (!isValidEmail(adminEmail) || Buffer.byteLength(adminPassword) < 32 || Buffer.byteLength(adminPassword) > 128)) {
-  throw new Error("Set a valid ADMIN_EMAIL and an ADMIN_PASSWORD between 32 and 128 bytes.");
+if (hasAdminCredentials && (!isValidEmail(adminEmail) || Buffer.byteLength(adminPassword) < 8 || Buffer.byteLength(adminPassword) > 128)) {
+  throw new Error("Set a valid ADMIN_EMAIL and an ADMIN_PASSWORD between 8 and 128 bytes.");
 }
 
 const mailTransport = smtpConfigured

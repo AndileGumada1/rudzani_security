@@ -12,7 +12,7 @@ npm install
 cp .env.example .env
 ```
 
-Set `JWT_SECRET` in `.env` to a unique random value of at least 32 characters. To enable the configured admin account, set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of at least 32 characters. Then run:
+Set `JWT_SECRET` in `.env` to a unique random value of at least 32 characters. To enable the configured admin account, set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of 8-128 characters. Then run:
 
 ```sh
 npm start
