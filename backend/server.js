@@ -130,6 +130,10 @@ const deleteStudentResetTokens = database.prepare(`
   DELETE FROM password_reset_tokens
   WHERE student_id = ? AND used_at IS NULL
 `);
+const deleteResetToken = database.prepare(`
+  DELETE FROM password_reset_tokens
+  WHERE id = ? AND used_at IS NULL
+`);
 const deleteExpiredResetTokens = database.prepare(`
   DELETE FROM password_reset_tokens
   WHERE expires_at <= ? OR used_at IS NOT NULL
@@ -482,11 +486,12 @@ app.post("/api/auth/password-reset/request", passwordResetRequestLimiter, async 
 
     const resetToken = randomBytes(32).toString("hex");
     const tokenHash = createHash("sha256").update(resetToken).digest("hex");
+    const resetTokenId = randomUUID();
     const createdAt = now.toISOString();
     const expiresAt = new Date(now.getTime() + 30 * 60 * 1000).toISOString();
     database.transaction(() => {
       deleteStudentResetTokens.run(student.id);
-      createPasswordResetToken.run(randomUUID(), student.id, tokenHash, expiresAt, createdAt);
+      createPasswordResetToken.run(resetTokenId, student.id, tokenHash, expiresAt, createdAt);
     })();
 
     const resetUrl = `${publicBaseUrl}/reset-password.html#${resetToken}`;
@@ -506,7 +511,7 @@ app.post("/api/auth/password-reset/request", passwordResetRequestLimiter, async 
           text: `A password reset was requested for your student portal account.\n\nUse this one-time link within 30 minutes:\n${resetUrl}\n\nIf you did not request this, you can ignore this email.`
         });
       } catch (error) {
-        deleteStudentResetTokens.run(student.id);
+        deleteResetToken.run(resetTokenId);
         console.error("Password reset email delivery failed:", error.code || error.name || "UNKNOWN");
       }
     });
